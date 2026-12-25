@@ -333,10 +333,8 @@
           </div>
         </div>
         <div>
-          <label class="block font-extrabold text-[#0b192c] mb-1">الحالة</label>
-          <select id="recStatus" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-bold">
-         <option>مفتوح</option><option>قيد التنفيذ</option><option>متأخر</option><option>نشط</option><option>مكتمل</option>
-          </select>
+         <label id="lblStatus" class="block font-extrabold text-[#0b192c] mb-1">الحالة</label>
+<select id="recStatus" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-bold"></select>
         </div>
         <button class="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold py-2.5 rounded-xl">حفظ</button>
       </form>
@@ -345,11 +343,11 @@
 
   <script>
     const SUPABASE_URL = 'https://hakqlmkpcbomsodpgawi.supabase.co';
-    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhha3FsbWtwY2JvbXNvZHBnYXdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNDQ3NDMsImV4cCI6MjExMzcyMDc0M30.y60hymdJMsUQTpujTa_KIDY5BZcPJqusrPLTe5y9kvQ';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const META = {
-      attendance: { title: 'الحضور والانصراف (My Attendance)', sub: 'متابعة مناوبات الموظفين وساعات العمل', tLbl: 'اسم الموظف / المناوبة', lLbl: 'الفرع / الموقع', eLbl: 'وقت الدخول - الخروج', extraDef: '08:00 - 16:00' },
+     attendance: { title: 'الحضور والانصراف (My Attendance)', sub: 'تسجيل حضور الموظفين ودوامهم اليومي', tLbl: 'اسم الموظف', lLbl: 'الموقع / الفرع', eLbl: 'وقت الدخول - الخروج', extraDef: '08:00 - 16:00', statuses: ['حاضر', 'غائب', 'متأخر', 'إجازة'], defStatus: 'حاضر' },
       sites: { title: 'إدارة المواقع والمباني', sub: 'المجمعات والمنشآت الخاضعة للإدارة', tLbl: 'اسم الموقع', lLbl: 'المدينة / الحي', eLbl: 'المسؤول', extraDef: 'مشرف الموقع' },
       assets: { title: 'الأصول والمعدات', sub: 'سجل المعدات الميكانيكية والكهربائية', tLbl: 'اسم الأصل / الوحدة', lLbl: 'الموقع', eLbl: 'الرمز / الطراز', extraDef: 'HVAC' },
       ppm: { title: 'الصيانة الوقائية (PPM)', sub: 'الجداول الدورية ونسب الالتزام', tLbl: 'بند الصيانة الدورية', lLbl: 'الموقع', eLbl: 'التكرار', extraDef: 'شهري' },
