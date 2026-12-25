@@ -360,8 +360,8 @@
         if (error) throw error;
         document.getElementById('loginPassword').value = '';
         showApp(data.user.email);
-      } catch {
-        err.textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مفعل في Supabase.';
+     } catch (ex) {
+  err.textContent = ex.message || 'حدث خطأ في تسجيل الدخول';
         err.classList.remove('hidden');
       } finally {
         btn.disabled = false; btn.textContent = 'تسجيل الدخول';
