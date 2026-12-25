@@ -476,31 +476,31 @@
     function openAddModal(key) {
   addTargetKey = (key && key !== 'dashboard') ? key : 'workOrders';
   const m = META[addTargetKey] || {};
-  const statuses = Array.isArray(m.statuses) && m.statuses.length
-    ? m.statuses
-    : (addTargetKey === 'attendance'
-        ? ['حاضر', 'غائب', 'متأخر', 'إجازة']
-        : ['مفتوح', 'قيد التنفيذ', 'مكتمل']);
+ const statuses = Array.isArray(m.statuses) && m.statuses.length
+  ? m.statuses
+  : (addTargetKey === 'attendance'
+      ? ['حاضر', 'غائب', 'متأخر', 'إجازة']
+      : ['مفتوح', 'قيد التنفيذ', 'مكتمل']);
 
-  document.getElementById('addTitle').textContent = `إضافة إلى: ${m.title || addTargetKey}`;
-  document.getElementById('lblTitle').textContent = m.tLbl || 'العنوان / الاسم';
-  document.getElementById('lblLoc').textContent = m.lLbl || 'الموقع / التفاصيل';
-  document.getElementById('lblExtra').textContent = m.eLbl || 'الأولوية / الملاحظة';
-  const lblStatus = document.getElementById('lblStatus');
-  if (lblStatus) lblStatus.textContent = m.sLbl || 'الحالة';
+document.getElementById('addTitle').textContent = `إضافة إلى: ${m.title || addTargetKey}`;
+document.getElementById('lblTitle').textContent = m.tLbl || 'العنوان / الاسم';
+document.getElementById('lblLoc').textContent = m.lLbl || 'الموقع / التفاصيل';
+document.getElementById('lblExtra').textContent = m.eLbl || 'الأولوية / الملاحظة';
+const lblStatus = document.getElementById('lblStatus');
+if (lblStatus) lblStatus.textContent = m.sLbl || 'الحالة';
 
-  document.getElementById('recTitle').placeholder = m.tPh || '';
-  document.getElementById('recLoc').placeholder = m.lPh || '';
-  document.getElementById('recExtra').placeholder = m.ePh || '';
+document.getElementById('recTitle').placeholder = m.tPh || '';
+document.getElementById('recLoc').placeholder = m.lPh || '';
+document.getElementById('recExtra').placeholder = m.ePh || '';
 
-  document.getElementById('recTitle').value = '';
-  document.getElementById('recLoc').value = '';
-  document.getElementById('recExtra').value = m.extraDef || '';
+document.getElementById('recTitle').value = '';
+document.getElementById('recLoc').value = '';
+document.getElementById('recExtra').value = m.extraDef || '';
 
-  const sel = document.getElementById('recStatus');
-  sel.innerHTML = statuses
-    .map(s => `<option value="${esc(s)}"${s === (m.defStatus || statuses[0]) ? ' selected' : ''}>${esc(s)}</option>`)
-    .join('');
+const sel = document.getElementById('recStatus');
+sel.innerHTML = statuses
+  .map(s => `<option value="${esc(s)}"${s === (m.defStatus || statuses[0]) ? ' selected' : ''}>${esc(s)}</option>`)
+  .join('');
 
   openModal('addModal');
 }
