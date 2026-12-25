@@ -677,7 +677,15 @@
     }
 
     // Login & Auth Flow
-    function showAppShell(emailLabel) {
+    function showAppShell(emailLabel) {const settingsBtn = document.getElementById('settingsBtn');
+if (settingsBtn) {
+  const loggedEmail = (emailLabel || '').toLowerCase();
+  if (loggedEmail === 'momen@ffmjo.com') {
+    settingsBtn.classList.remove('hidden');
+  } else {
+    settingsBtn.classList.add('hidden');
+  }
+}
       currentUserEmail = emailLabel;
       document.getElementById('loggedUserEmail').textContent = emailLabel;
       document.getElementById('loginGate').classList.add('hidden');
