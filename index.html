@@ -739,7 +739,7 @@ if (settingsBtn) {
         await pullFromSupabase(false);
         showToast('تم تسجيل الدخول بنجاح');
       } catch (err) {
-        errBox.textContent = 'فشل تسجيل الدخول: تأكد من صحة البريد الإلكتروني وكلمة السر.';
+        errBox.textContent = 'فشل تسجيل الدخول: ' + (err?.message || err);
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
