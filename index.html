@@ -719,6 +719,15 @@
         const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
         showAppShell(data.user.email || email);
+        const settingsBtn = document.getElementById('settingsBtn');
+if (settingsBtn) {
+  const loggedEmail = (data.user?.email || email || '').toLowerCase();
+  if (loggedEmail === 'momen@ffmjo.com') {
+    settingsBtn.classList.remove('hidden');
+  } else {
+    settingsBtn.classList.add('hidden');
+  }
+}
         await pullFromSupabase(false);
         showToast('تم تسجيل الدخول بنجاح');
       } catch (err) {
