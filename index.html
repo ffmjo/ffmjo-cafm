@@ -597,8 +597,8 @@
     }
 
     function initSupabaseFromStorage() {
-      const url = (localStorage.getItem(SB_URL_KEY) || '').trim();
-      const key = (localStorage.getItem(SB_KEY_KEY) || '').trim();
+      const url = (localStorage.getItem(SB_URL_KEY) || 'https://hakqlmkpchomsodpgawi.supabase.co').trim();
+      const key = (localStorage.getItem(SB_KEY_KEY) || 'sb_publishable_N109zbtCFFV06Q5J4EC92w_yTcUJgA').trim();
       if (url && key && window.supabase) {
         try {
           supabaseClient = window.supabase.createClient(url, key);
