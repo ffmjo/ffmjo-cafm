@@ -597,7 +597,7 @@
     }
 function initSupabaseFromStorage() {
   const url = (localStorage.getItem(SB_URL_KEY) || 'https://hakqlmkpcbomsodpgawi.supabase.co').trim();
-  const key = (localStorage.getItem(SB_KEY_KEY) || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhha3FsbWtwY2hvbXNvZHBnYXdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNDQ3NDMsImV4cCI6MjExMzcyMDc0M30.y6OhymdJMsUQTpujTa_KIDY5BZcPJqusrPLTe5y9kVQ').trim();
+  const key = (localStorage.getItem(SB_KEY_KEY) || 'sb_publishable_WiB9zbtCFFV0bQ5J4EC92w_yTcU3gA-').trim();
   if (url && key && window.supabase) {
     try {
       supabaseClient = window.supabase.createClient(url, key);
